@@ -3,7 +3,7 @@ Welcome to the darrkzero-scissor wiki!
 The section below imports the required modules and packages for the code to run properly. It includes Flask-related modules, database models (Url and User), and other utility modules.
 
 
-`from flask import render_template, send_file, url_for, flash, redirect, request, abort.
+```from flask import render_template, send_file, url_for, flash, redirect, request, abort.
 from flask_login import login_user, current_user, logout_user, login_required.
 from werkzeug.security import generate_password_hash, check_password_hash.
 from random import randint.
@@ -15,13 +15,13 @@ import random
 from urllib.parse import urlparse
 import re
 from .models import Url, User
-from . import app, db, mail, cache`
+from . import app, db, mail, cache```
 
-
+## FUNCTIONS
 The function "is_valid_url" checks if a given URL is valid. It uses a regular expression to match the URL pattern.
 
 
-`def is_valid_url(url):
+```def is_valid_url(url):
     regex = re.compile(
         r'^(?:http|ftp)s?://'  # scheme
         r'(?:(?:[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?\.)+(?:[A-Z]{2,6}\.?|[A-Z0-9-]{2,}\.?)|'  # domain...
@@ -29,25 +29,25 @@ The function "is_valid_url" checks if a given URL is valid. It uses a regular ex
         r'\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})'  # ...or IP
         r'(?::\d+)?'  # optional port
         r'(?:/?|[/?]\S+)$', re.IGNORECASE)
-    return bool(regex.match(url))`
+    return bool(regex.match(url))```
 
 
 The function "shorten_url" generates a random short URL key consisting of alphanumeric characters. It can be used to create short URLs for long URLs.
 
 
-`def shorten_url(long_url):
+```def shorten_url(long_url):
     # Generate a random short URL key
     letters = string.ascii_letters + string.digits
     short_key = ''.join(random.choice(letters) for _ in range(6))
     # Store the short URL in a database
     # Here, we'll return it
-    return short_key`
+    return short_key```
 
 
 The function "generate_qr_code" generates a QR code image for a given URL. It uses the qrcode library to create the QR code image.
 
 
-`def generate_qr_code(url):
+```def generate_qr_code(url):
     qr = qrcode.QRCode(
         version=1,
         error_correction=qrcode.constants.ERROR_CORRECT_L,
@@ -57,7 +57,7 @@ The function "generate_qr_code" generates a QR code image for a given URL. It us
     qr.add_data(url)
     qr.make(fit=True)
     qr_code_image = qr.make_image(fill_color="black", back_color="white")
-    return qr_code_image`
+    return qr_code_image```
 
 
 The route "/login" handles the login functionality. It supports both GET and POST methods. If the user is already authenticated, it redirects to the home page. If the form is submitted with POST method, it retrieves the email and password from the form, checks if the user exists, and verifies the password. If the login is successful, the user is logged in and redirected to the home page. Otherwise, appropriate flash messages are displayed.
