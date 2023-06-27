@@ -1,7 +1,8 @@
 Welcome to the darrkzero-scissor wiki!
 
 The section below imports the required modules and packages for the code to run properly. It includes Flask-related modules, database models (Url and User), and other utility modules.
-`from flask import render_template, send_file, url_for, flash, redirect, request, abort
+`
+from flask import render_template, send_file, url_for, flash, redirect, request, abort
 from flask_login import login_user, current_user, logout_user, login_required
 from werkzeug.security import generate_password_hash, check_password_hash
 from random import randint
@@ -17,7 +18,8 @@ from . import app, db, mail, cache
 `
 
 The function "is_valid_url" checks if a given URL is valid. It uses a regular expression to match the URL pattern.
-`def is_valid_url(url):
+`
+def is_valid_url(url):
     regex = re.compile(
         r'^(?:http|ftp)s?://'  # scheme
         r'(?:(?:[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?\.)+(?:[A-Z]{2,6}\.?|[A-Z0-9-]{2,}\.?)|'  # domain...
@@ -29,7 +31,8 @@ The function "is_valid_url" checks if a given URL is valid. It uses a regular ex
 `
 
 The function "shorten_url" generates a random short URL key consisting of alphanumeric characters. It can be used to create short URLs for long URLs.
-`def shorten_url(long_url):
+`
+def shorten_url(long_url):
     # Generate a random short URL key
     letters = string.ascii_letters + string.digits
     short_key = ''.join(random.choice(letters) for _ in range(6))
@@ -40,7 +43,8 @@ The function "shorten_url" generates a random short URL key consisting of alphan
 `
 
 The function "generate_qr_code" generates a QR code image for a given URL. It uses the qrcode library to create the QR code image.
-`def generate_qr_code(url):
+`
+def generate_qr_code(url):
     qr = qrcode.QRCode(
         version=1,
         error_correction=qrcode.constants.ERROR_CORRECT_L,
@@ -55,7 +59,8 @@ The function "generate_qr_code" generates a QR code image for a given URL. It us
 `
 
 The route "/login" handles the login functionality. It supports both GET and POST methods. If the user is already authenticated, it redirects to the home page. If the form is submitted with POST method, it retrieves the email and password from the form, checks if the user exists, and verifies the password. If the login is successful, the user is logged in and redirected to the home page. Otherwise, appropriate flash messages are displayed.
-`@app.route('/login', methods=['GET', 'POST'])
+`
+@app.route('/login', methods=['GET', 'POST'])
 def login():
     # Check if the user is already authenticated
     if current_user.is_authenticated:
@@ -86,7 +91,8 @@ def login():
 
 
 The route "/logout" handles the logout functionality. It logs out the currently authenticated user and redirects to the home page.
-`@app.route('/logout')
+`
+@app.route('/logout')
 @login_required
 def logout():
     # Log out the user and redirect to the home page
@@ -97,7 +103,8 @@ def logout():
 
 The route "/signup" handles the user registration functionality. It supports both GET and POST methods. If the user is already authenticated, it redirects to the home page. If the form is submitted with POST method, it retrieves the form data, checks for validation (e.g., existing email, password length, password match), and creates a new user in the database. If the registration is successful, the user is redirected to the login page. Otherwise, appropriate flash messages are displayed.
 
-`@app.route('/signup', methods=['GET', 'POST'])
+`
+@app.route('/signup', methods=['GET', 'POST'])
 def signup():
     # Check if the user is already authenticated
     if current_user.is_authenticated:
@@ -135,7 +142,8 @@ def signup():
 `
 
 The route '/' (root route) handles the home page functionality. It supports both GET and POST methods. If the form is submitted with POST method, it retrieves the long URL, title, and custom URL (if provided), validates the long URL, and creates a new URL object in the database. The user is then redirected to the dashboard page for the created URL. If the URL is invalid, an appropriate flash message is displayed. If the method is GET, it retrieves the latest 10 URLs from the database and renders the home template.
-`@app.route('/', methods=['GET', 'POST'])
+`
+@app.route('/', methods=['GET', 'POST'])
 def home():
     # Handle the URL shortening form submission
     if request.method == 'POST':
@@ -180,7 +188,8 @@ def home():
 
 The route '/<url_code>' handles the redirection of short URLs to their original long URLs. It retrieves the URL object based on the provided URL code. If the URL is found, it increments the click count and redirects to the original long URL. If the URL is not found, it displays a message.
 
-`@app.route('/<url_code>')
+`
+@app.route('/<url_code>')
 @cache.cached(timeout=50)
 def redirect_url(url_code):
     # Find the URL by its URL code
@@ -199,7 +208,8 @@ def redirect_url(url_code):
 
 
 The route '/dashboard/<int:url_id>/' handles the dashboard page functionality for a specific URL. It requires authentication. It retrieves the URL object based on the provided URL ID and generates a QR code image for the URL's long URL. It saves the QR code image to a temporary file and renders the dashboard template with the URL, host URL, and temporary file path.
-`@app.route("/dashboard/<int:url_id>/")
+`
+@app.route("/dashboard/<int:url_id>/")
 @login_required
 @cache.cached(timeout=50)
 def dashboard(url_id):
@@ -219,7 +229,8 @@ def dashboard(url_id):
 `
 
 The route '/history' handles the link history page functionality. It requires authentication. It retrieves all URLs created by the current user and renders the link history template with the URLs and host URL.
-`@app.route('/history')
+`
+@app.route('/history')
 @login_required
 @cache.cached(timeout=50)
 def link_history():
@@ -228,10 +239,12 @@ def link_history():
     host = request.host_url
     
     # Render the link history template
-    return render_template('history.html', urls=urls, host=host)`
+    return render_template('history.html', urls=urls, host=host)
+`
 
 The route '/delete/<int:url_id>' handles the deletion of a URL. It requires authentication. It retrieves the URL object based on the provided URL ID, deletes it from the database, and displays a flash message. The user is then redirected to the link history page.
-`@app.route('/delete/<int:url_id>', methods=['POST'])
+`
+@app.route('/delete/<int:url_id>', methods=['POST'])
 @login_required
 def delete_url(url_id):
     # Find the URL by its ID
@@ -243,7 +256,8 @@ def delete_url(url_id):
         db.session.commit()
         flash('URL deleted successfully.')
     
-    return redirect(url_for('link_history'))`
+    return redirect(url_for('link_history'))
+`
 
 
 
