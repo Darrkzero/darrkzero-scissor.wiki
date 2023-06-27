@@ -4,7 +4,7 @@ The section below imports the required modules and packages for the code to run 
 
 
 `
-from flask import render_template, send_file, url_for, flash, redirect, request, abort
+from flask import render_template, send_file, url_for, flash, redirect, request, abort<br/>
 from flask_login import login_user, current_user, logout_user, login_required
 from werkzeug.security import generate_password_hash, check_password_hash
 from random import randint
@@ -21,6 +21,8 @@ from . import app, db, mail, cache
 
 
 The function "is_valid_url" checks if a given URL is valid. It uses a regular expression to match the URL pattern.
+
+
 `
 def is_valid_url(url):
     regex = re.compile(
@@ -32,6 +34,7 @@ def is_valid_url(url):
         r'(?:/?|[/?]\S+)$', re.IGNORECASE)
     return bool(regex.match(url))
 `
+
 
 The function "shorten_url" generates a random short URL key consisting of alphanumeric characters. It can be used to create short URLs for long URLs.
 `
