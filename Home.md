@@ -1,4 +1,4 @@
-### Welcome to the darrkzero-scissor wiki!
+# Welcome to the darrkzero-scissor wiki!
 
 The section below imports the required modules and packages for the code to run properly. It includes Flask-related modules, database models (Url and User), and other utility modules.
 
@@ -20,7 +20,7 @@ from . import app, db, mail, cache
 
 ## FUNCTIONS
 
-# IS_VALID_URL
+###  IS_VALID_URL
 The function "is_valid_url" checks if a given URL is valid. It uses a regular expression to match the URL pattern.
 
 ```def is_valid_url(url):
@@ -31,11 +31,11 @@ The function "is_valid_url" checks if a given URL is valid. It uses a regular ex
         r'\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})'  # ...or IP
         r'(?::\d+)?'  # optional port
         r'(?:/?|[/?]\S+)$', re.IGNORECASE)
-    return bool(regex.match(url))```
+    return bool(regex.match(url))
+```
 
-# SHORTEN_URL
+###  SHORTEN_URL
 The function "shorten_url" generates a random short URL key consisting of alphanumeric characters. It can be used to create short URLs for long URLs.
-
 
 ```def shorten_url(long_url):
     # Generate a random short URL key
@@ -43,9 +43,10 @@ The function "shorten_url" generates a random short URL key consisting of alphan
     short_key = ''.join(random.choice(letters) for _ in range(6))
     # Store the short URL in a database
     # Here, we'll return it
-    return short_key```
+    return short_key
+```
 
-GENERATE_QR_CODE
+### GENERATE_QR_CODE
 The function "generate_qr_code" generates a QR code image for a given URL. It uses the qrcode library to create the QR code image.
 
 
