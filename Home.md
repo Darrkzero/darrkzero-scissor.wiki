@@ -20,7 +20,7 @@ from . import app, db, mail, cache
 
 ## FUNCTIONS
 
-###  IS_VALID_URL
+* ###  IS_VALID_URL
 The function "is_valid_url" checks if a given URL is valid. It uses a regular expression to match the URL pattern.
 
 ```def is_valid_url(url):
@@ -34,7 +34,7 @@ The function "is_valid_url" checks if a given URL is valid. It uses a regular ex
     return bool(regex.match(url))
 ```
 
-###  SHORTEN_URL
+* ###  SHORTEN_URL
 The function "shorten_url" generates a random short URL key consisting of alphanumeric characters. It can be used to create short URLs for long URLs.
 
 ```def shorten_url(long_url):
@@ -46,7 +46,7 @@ The function "shorten_url" generates a random short URL key consisting of alphan
     return short_key
 ```
 
-### GENERATE_QR_CODE
+* ### GENERATE_QR_CODE
 The function "generate_qr_code" generates a QR code image for a given URL. It uses the qrcode library to create the QR code image.
 
 
@@ -65,8 +65,7 @@ The function "generate_qr_code" generates a QR code image for a given URL. It us
 
 ## ROUTES
 
-
-### LOGIN
+* ### LOGIN
 The route "/login" handles the login functionality. It supports both GET and POST methods. If the user is already authenticated, it redirects to the home page. If the form is submitted with POST method, it retrieves the email and password from the form, checks if the user exists, and verifies the password. If the login is successful, the user is logged in and redirected to the home page. Otherwise, appropriate flash messages are displayed.
 
 
