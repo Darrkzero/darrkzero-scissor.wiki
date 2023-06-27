@@ -49,7 +49,6 @@ The function "shorten_url" generates a random short URL key consisting of alphan
 * ### GENERATE_QR_CODE
 The function "generate_qr_code" generates a QR code image for a given URL. It uses the qrcode library to create the QR code image.
 
-
 ```def generate_qr_code(url):
     qr = qrcode.QRCode(
         version=1,
@@ -60,14 +59,13 @@ The function "generate_qr_code" generates a QR code image for a given URL. It us
     qr.add_data(url)
     qr.make(fit=True)
     qr_code_image = qr.make_image(fill_color="black", back_color="white")
-    return qr_code_image```
-
+    return qr_code_image
+```
 
 ## ROUTES
 
 * ### LOGIN
 The route "/login" handles the login functionality. It supports both GET and POST methods. If the user is already authenticated, it redirects to the home page. If the form is submitted with POST method, it retrieves the email and password from the form, checks if the user exists, and verifies the password. If the login is successful, the user is logged in and redirected to the home page. Otherwise, appropriate flash messages are displayed.
-
 
 ```@app.route('/login', methods=['GET', 'POST'])
    def login():
