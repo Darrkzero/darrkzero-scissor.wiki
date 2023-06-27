@@ -1,4 +1,4 @@
-Welcome to the darrkzero-scissor wiki!
+### Welcome to the darrkzero-scissor wiki!
 
 The section below imports the required modules and packages for the code to run properly. It includes Flask-related modules, database models (Url and User), and other utility modules.
 
@@ -19,8 +19,9 @@ from . import app, db, mail, cache
 ```
 
 ## FUNCTIONS
-The function "is_valid_url" checks if a given URL is valid. It uses a regular expression to match the URL pattern.
 
+# IS_VALID_URL
+The function "is_valid_url" checks if a given URL is valid. It uses a regular expression to match the URL pattern.
 
 ```def is_valid_url(url):
     regex = re.compile(
@@ -32,7 +33,7 @@ The function "is_valid_url" checks if a given URL is valid. It uses a regular ex
         r'(?:/?|[/?]\S+)$', re.IGNORECASE)
     return bool(regex.match(url))```
 
-
+# SHORTEN_URL
 The function "shorten_url" generates a random short URL key consisting of alphanumeric characters. It can be used to create short URLs for long URLs.
 
 
@@ -44,7 +45,7 @@ The function "shorten_url" generates a random short URL key consisting of alphan
     # Here, we'll return it
     return short_key```
 
-
+GENERATE_QR_CODE
 The function "generate_qr_code" generates a QR code image for a given URL. It uses the qrcode library to create the QR code image.
 
 
@@ -60,6 +61,7 @@ The function "generate_qr_code" generates a QR code image for a given URL. It us
     qr_code_image = qr.make_image(fill_color="black", back_color="white")
     return qr_code_image```
 
+## ROUTES
 
 The route "/login" handles the login functionality. It supports both GET and POST methods. If the user is already authenticated, it redirects to the home page. If the form is submitted with POST method, it retrieves the email and password from the form, checks if the user exists, and verifies the password. If the login is successful, the user is logged in and redirected to the home page. Otherwise, appropriate flash messages are displayed.
 
