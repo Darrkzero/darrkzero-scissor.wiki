@@ -39,7 +39,6 @@ The function "shorten_url" generates a random short URL key consisting of alphan
     # Generate a random short URL key
     letters = string.ascii_letters + string.digits
     short_key = ''.join(random.choice(letters) for _ in range(6))
-    
     # Store the short URL in a database
     # Here, we'll return it
     return short_key`
@@ -57,7 +56,6 @@ The function "generate_qr_code" generates a QR code image for a given URL. It us
     )
     qr.add_data(url)
     qr.make(fit=True)
-
     qr_code_image = qr.make_image(fill_color="black", back_color="white")
     return qr_code_image`
 
@@ -70,15 +68,12 @@ def login():
     # Check if the user is already authenticated
     if current_user.is_authenticated:
         return redirect(url_for('home'))
-    
     # Handle login form submission
     if request.method == 'POST':
         email = request.form['email']
         password = request.form['password']
-        
         # Find the user by email
         user = User.query.filter_by(email=email.lower()).first()
-        
         if user:
             # Check if the password is correct
             if check_password_hash(user.password_hash, password):
@@ -89,7 +84,6 @@ def login():
                 flash('Password incorrect. Please try again.')
         else:
             flash('Email is not registered yet.')
-    
     # Render the login template
     return render_template('login.html')`
 
