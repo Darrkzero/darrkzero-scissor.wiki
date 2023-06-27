@@ -63,7 +63,7 @@ The function "generate_qr_code" generates a QR code image for a given URL. It us
 The route "/login" handles the login functionality. It supports both GET and POST methods. If the user is already authenticated, it redirects to the home page. If the form is submitted with POST method, it retrieves the email and password from the form, checks if the user exists, and verifies the password. If the login is successful, the user is logged in and redirected to the home page. Otherwise, appropriate flash messages are displayed.
 
 
-`@app.route('/login', methods=['GET', 'POST'])
+```@app.route('/login', methods=['GET', 'POST'])
 def login():
     # Check if the user is already authenticated
     if current_user.is_authenticated:
@@ -85,7 +85,7 @@ def login():
         else:
             flash('Email is not registered yet.')
     # Render the login template
-    return render_template('login.html')`
+    return render_template('login.html')```
 
 
 The route "/logout" handles the logout functionality. It logs out the currently authenticated user and redirects to the home page.
