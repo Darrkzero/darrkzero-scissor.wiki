@@ -1,6 +1,8 @@
 Welcome to the darrkzero-scissor wiki!
 
 The section below imports the required modules and packages for the code to run properly. It includes Flask-related modules, database models (Url and User), and other utility modules.
+
+
 `
 from flask import render_template, send_file, url_for, flash, redirect, request, abort
 from flask_login import login_user, current_user, logout_user, login_required
@@ -16,6 +18,7 @@ import re
 from .models import Url, User
 from . import app, db, mail, cache
 `
+
 
 The function "is_valid_url" checks if a given URL is valid. It uses a regular expression to match the URL pattern.
 `
