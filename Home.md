@@ -1,7 +1,7 @@
 # Welcome to the darrkzero-scissor wiki!
 
+### IMPORTS
 The section below imports the required modules and packages for the code to run properly. It includes Flask-related modules, database models (Url and User), and other utility modules.
-
 
 ```from flask import render_template, send_file, url_for, flash, redirect, request, abort.
 from flask_login import login_user, current_user, logout_user, login_required.
