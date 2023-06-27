@@ -89,11 +89,11 @@ The route "/login" handles the login functionality. It supports both GET and POS
         else:
             flash('Email is not registered yet.')
     # Render the login template
-    return render_template('login.html')```
+    return render_template('login.html')
+```
 
-### LOGOUT
+* ### LOGOUT
 The route "/logout" handles the logout functionality. It logs out the currently authenticated user and redirects to the home page.
-
 
 ```
 @app.route('/logout')
@@ -105,9 +105,8 @@ def logout():
     return redirect(url_for('home'))
 ```
 
-### SIGNUP
+* ### SIGNUP
 The route "/signup" handles the user registration functionality. It supports both GET and POST methods. If the user is already authenticated, it redirects to the home page. If the form is submitted with POST method, it retrieves the form data, checks for validation (e.g., existing email, password length, password match), and creates a new user in the database. If the registration is successful, the user is redirected to the login page. Otherwise, appropriate flash messages are displayed.
-
 
 ```
 @app.route('/signup', methods=['GET', 'POST'])
@@ -147,9 +146,8 @@ def signup():
     return render_template('signup.html')
 ```
 
-### INDEX
+* ### INDEX
 The route '/' (root route) handles the home page functionality. It supports both GET and POST methods. If the form is submitted with POST method, it retrieves the long URL, title, and custom URL (if provided), validates the long URL, and creates a new URL object in the database. The user is then redirected to the dashboard page for the created URL. If the URL is invalid, an appropriate flash message is displayed. If the method is GET, it retrieves the latest 10 URLs from the database and renders the home template.
-
 
 ```
 @app.route('/', methods=['GET', 'POST'])
@@ -195,7 +193,7 @@ def home():
     return render_template('index.html', urls=urls)
 ```
 
-### CLICKS
+* ### CLICKS
 The route '/<url_code>' handles the redirection of short URLs to their original long URLs. It retrieves the URL object based on the provided URL code. If the URL is found, it increments the click count and redirects to the original long URL. If the URL is not found, it displays a message.
 
 ```
@@ -216,9 +214,8 @@ def redirect_url(url_code):
     return 'URL not found.'
 ```
 
-### DASHBOARD
+* ### DASHBOARD
 The route '/dashboard/<int:url_id>/' handles the dashboard page functionality for a specific URL. It requires authentication. It retrieves the URL object based on the provided URL ID and generates a QR code image for the URL's long URL. It saves the QR code image to a temporary file and renders the dashboard template with the URL, host URL, and temporary file path.
-
 
 ```
 @app.route("/dashboard/<int:url_id>/")
@@ -240,7 +237,7 @@ def dashboard(url_id):
     return render_template('dashboard.html', url=url, host=host, temp_file_path=temp_file_path)
 ```
 
-### HISTORY
+* ### HISTORY
 The route '/history' handles the link history page functionality. It requires authentication. It retrieves all URLs created by the current user and renders the link history template with the URLs and host URL.
 ```
 @app.route('/history')
@@ -255,9 +252,8 @@ def link_history():
     return render_template('history.html', urls=urls, host=host)
 ```
 
-### DELETE
+* ### DELETE
 The route '/delete/<int:url_id>' handles the deletion of a URL. It requires authentication. It retrieves the URL object based on the provided URL ID, deletes it from the database, and displays a flash message. The user is then redirected to the link history page.
-
 
 ```
 @app.route('/delete/<int:url_id>', methods=['POST'])
@@ -274,7 +270,6 @@ def delete_url(url_id):
     
     return redirect(url_for('link_history'))
 ```
-
 
 This is the overall structure of the provided Flask code, along with the main routes and functions. It includes user authentication (login, logout, signup), URL shortening, QR code generation, dashboard, link history, and URL deletion.
 
